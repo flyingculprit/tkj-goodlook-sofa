@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKJ Good Look Sofa — 3D Interactive Showroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Three.js Import Map for True 3D WebGL Rendering -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Floating Pill Navigation -->
+  <header class="navbar">
+    <a href="#home" class="brand-logo">
+      <span class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3" />
+          <path d="M2 11h20v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z" />
+          <path d="M6 19v2M18 19v2" />
+        </svg>
+      </span>
+      <span>TKJ sofa</span>
+    </a>
+
+    <nav class="nav-pills">
+      <a href="#home" class="pill active">HOME</a>
+      <a href="#collection" class="pill">3D STUDIO</a>
+      <a href="#studio" class="pill">CRAFT</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="openBagBtn" aria-label="Open Bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="contact-pill" id="openContactModal">
+        Contact <span class="dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 01 / HERO 3D SHOWCASE -->
+  <section id="home" class="hero">
+    <div class="hero-watermark" aria-hidden="true">GoodLook</div>
+
+    <div class="hero-stage">
+      <!-- Flanking Preview Left -->
+      <div class="hero-flank left-flank" data-select-index="1" title="Click to load Recliner in 3D">
+        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=450&q=80" alt="Lounge Recliner" />
+        <span>02 · Recliner</span>
+      </div>
+
+      <!-- Center Live 3D WebGL Canvas -->
+      <div class="hero-center-3d">
+        <canvas id="hero3dCanvas"></canvas>
+        <div class="drag-hint">↻ Drag 360° to rotate · Scroll to zoom</div>
+      </div>
+
+      <!-- Flanking Preview Right -->
+      <div class="hero-flank right-flank" data-select-index="3" title="Click to load Wood Cushion Set in 3D">
+        <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=450&q=80" alt="Wood Cushion Set" />
+        <span>04 · Wood Cushion</span>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-cta-group">
+        <a href="#collection" class="btn-dark">
+          Customize in 3D
+          <span class="circle-arrow">›</span>
+        </a>
+        <a href="https://wa.me/919677311961?text=Hello%20TKJ%20Good%20Look%20Sofa,%20I%20would%20like%20to%20enquire%20about%20your%20furniture." target="_blank" class="btn-ghost">
+          <span class="play-circle">▶</span> WhatsApp Workshop
+        </a>
+      </div>
+
+      <div class="hero-tagline">
+        <p class="lead">Sit better, live better.</p>
+        <p class="sub">Interactive 3D showroom · Custom fabrics &amp; teak finishes.</p>
+      </div>
+
+      <div class="hero-social-proof">
+        <div class="avatars">
+          <span>TK</span>
+          <span>GL</span>
+          <span>KR</span>
+        </div>
+        <div class="proof-text">
+          <strong>+5,000</strong>
+          <span>Happy homes in Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE / SPECIALTIES STRIP -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>3D CUSTOM SOFAS</span>
+      <span>•</span>
+      <span>KING &amp; QUEEN BEDS</span>
+      <span>•</span>
+      <span>LUXURY RECLINERS</span>
+      <span>•</span>
+      <span>WOOD CUSHION SETS</span>
+      <span>•</span>
+      <span>KARUR WORKSHOP</span>
+      <span>•</span>
+      <span>3D CUSTOM SOFAS</span>
+      <span>•</span>
+      <span>KING &amp; QUEEN BEDS</span>
+      <span>•</span>
+      <span>LUXURY RECLINERS</span>
+      <span>•</span>
+      <span>WOOD CUSHION SETS</span>
+    </div>
+  </div>
+
+  <!-- 02 / INTERACTIVE 3D COLLECTION CONFIGURATOR -->
+  <section id="collection" class="collection-section">
+    <div class="container">
+      <span class="eyebrow light">02 / interactive 3d configurator</span>
+      <h2 class="section-title light">new collection</h2>
+      <p class="section-sub light">Rotate in 360°, switch upholstery colors, and inspect every angle before ordering.</p>
+
+      <div class="collection-grid">
+        <!-- Left Featured 3D Viewer -->
+        <div class="featured-display" id="featuredDisplay">
+          <div class="featured-3d-wrap">
+            <span class="badge-3d">LIVE 3D MODEL</span>
+            <canvas id="collection3dCanvas"></canvas>
+
+            <!-- Live Fabric Color Swatches -->
+            <div class="swatch-bar" id="swatchBar">
+              <button class="swatch active" data-color="#1f4e3d" style="background:#1f4e3d" title="Emerald Velvet"></button>
+              <button class="swatch" data-color="#b93b25" style="background:#b93b25" title="Terracotta Rust"></button>
+              <button class="swatch" data-color="#d8cbb8" style="background:#d8cbb8" title="Warm Oatmeal Linen"></button>
+              <button class="swatch" data-color="#22262e" style="background:#22262e" title="Obsidian Charcoal"></button>
+              <button class="swatch" data-color="#1e3a5f" style="background:#1e3a5f" title="Royal Navy"></button>
+            </div>
+          </div>
+
+          <div class="featured-meta">
+            <h3 id="featuredTitle">Curved Velvet Sofa</h3>
+            <p id="featuredSpecs">Solid Seasoned Teak · High-Density Foam</p>
+            <div class="featured-price" id="featuredPrice">₹42,500</div>
+            <button class="btn-white" id="addFeaturedToBag">Add to inquiry bag</button>
+          </div>
+        </div>
+
+        <!-- Right 4-Card Selector -->
+        <div class="product-cards" id="productCards">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / SPLIT MANIFESTO SECTION -->
+  <section id="studio" class="manifesto-section">
+    <div class="container split-grid">
+      <div class="manifesto-left">
+        <div class="card-header">
+          <h3>Artisan Wood Cushion</h3>
+          <p>Seasoned Karur teak &amp; high-resilience cushions</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85" alt="Handcrafted Sofa Detail" />
+      </div>
+
+      <div class="manifesto-right">
+        <span class="eyebrow terracotta">03 / manifesto</span>
+        <blockquote>
+          We don’t make furniture just for showrooms. We build sofas, beds, and recliners for slow Sunday mornings, family gatherings, and everyday comfort that lasts for decades.
+        </blockquote>
+        <div class="manifesto-footer">
+          <p>Every piece is built to order at our Prem Nagar, Karur workshop — combining factory-direct affordable pricing with premium craftsmanship.</p>
+          <a href="#materials" class="circle-btn-white">›</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / MATERIALS SECTION -->
+  <section id="materials" class="materials-section">
+    <div class="container">
+      <div class="materials-header">
+        <div>
+          <span class="eyebrow">04 / materials</span>
+          <h2 class="section-title">what it’s made of</h2>
+        </div>
+        <p class="materials-intro">Three pillars we never compromise on — chosen for durability, posture support, and timeless finish.</p>
+      </div>
+
+      <div class="materials-grid">
+        <article class="material-card">
+          <div class="material-img">
+            <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=85" alt="Seasoned Teak Wood" />
+          </div>
+          <h3>Seasoned Teak Wood</h3>
+          <p>Kiln-dried hardwood frames engineered to resist warping and support heavy daily use.</p>
+        </article>
+
+        <article class="material-card">
+          <div class="material-img">
+            <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=800&q=85" alt="Stain-Resistant Upholstery" />
+          </div>
+          <h3>Plush Stain-Guard Fabrics</h3>
+          <p>Breathable velvets, suede, and woven linen blends available in 100+ shades.</p>
+        </article>
+
+        <article class="material-card">
+          <div class="material-img">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=85" alt="High-Density Orthofoam" />
+          </div>
+          <h3>40-Density Orthofoam</h3>
+          <p>Multi-layered pocket springs and high-resilience cushions that never sag over time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS COUNTER STRIP -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years in the workshop</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3,200+</div>
+        <div class="stat-label">Sofas &amp; beds crafted</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Hand-picked fabrics</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5,000+</div>
+        <div class="stat-label">Homes furnished</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / LOOKBOOK & TESTIMONIALS -->
+  <section class="lookbook-section">
+    <div class="container">
+      <div class="lookbook-header">
+        <div>
+          <span class="eyebrow">05 / lookbook</span>
+          <h2 class="section-title">rooms, lived in.</h2>
+        </div>
+        <p class="materials-intro">Real homes across Karur, Salem, Coimbatore &amp; Trichy. Custom-sized to fit your living space.</p>
+      </div>
+
+      <div class="lookbook-grid">
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85" alt="Living Room Sofa" />
+          <span>Room 01 · The Modern Hall</span>
+        </div>
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=85" alt="Reading Recliner" />
+          <span>Room 02 · Recliner Corner</span>
+        </div>
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=85" alt="Master Bedroom Cot" />
+          <span>Room 03 · Teak Master Suite</span>
+        </div>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="quote-card">
+          <p>“The L-shape sofa TKJ built for our living room still feels brand new after two years. Unbeatable quality for the price.”</p>
+          <span>Karthik R. — Karur</span>
+        </div>
+        <div class="quote-card">
+          <p>“They brought fabric swatches directly to our house and customized the recliner dimensions to fit our corner perfectly.”</p>
+          <span>Priya S. — Salem</span>
+        </div>
+        <div class="quote-card">
+          <p>“Ordered a king-size teak bed and wooden cushion set. Solid finish, punctual delivery, and genuinely affordable.”</p>
+          <span>Aravind M. — Trichy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA & BUSINESS DETAILS -->
+  <footer class="footer-section">
+    <div class="container footer-center">
+      <h2 class="mega-cta">bring it home.</h2>
+
+      <div class="footer-actions">
+        <a href="#collection" class="btn-dark">
+          Customize in 3D
+          <span class="circle-arrow">›</span>
+        </a>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Your email for catalog" required />
+          <button type="submit">Join</button>
+        </form>
+      </div>
+      <p id="newsletterStatus" class="status-msg"></p>
+
+      <div class="business-card-footer">
+        <div>
+          <strong>TKJ GOOD LOOK SOFA</strong>
+          <p>Prem Nagar, Vangalapalayam, Karur - 6</p>
+        </div>
+        <div>
+          <strong>Direct Contact</strong>
+          <p><a href="tel:+919677311961">+91 96773 11961</a> · <a href="mailto:goodlooksofa@gmail.com">goodlooksofa@gmail.com</a></p>
+        </div>
+        <div>
+          <strong>Social &amp; Web</strong>
+          <p>Instagram: @good_looksofa · www.goodlooksofa.com</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INQUIRY BAG DRAWER -->
+  <div class="drawer-backdrop" id="bagDrawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Your Inquiry Bag</h3>
+        <button class="close-btn" id="closeBagBtn">✕</button>
+      </div>
+      <div class="bag-items" id="bagItemsList">
+        <p class="empty-bag">Your inquiry bag is empty. Add a sofa, bed, or recliner to request a custom quote.</p>
+      </div>
+      <div class="drawer-footer">
+        <div class="bag-total">
+          <span>Estimated Total:</span>
+          <strong id="bagTotal">₹0</strong>
+        </div>
+        <button class="btn-dark full-width" id="whatsappCheckoutBtn">Send Order via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <h3>Request Custom Quote</h3>
+        <button class="close-btn" id="closeContactModal">✕</button>
+      </div>
+      <p class="modal-sub">TKJ Good Look Sofa · Prem Nagar, Karur-6 (+91 96773 11961)</p>
+      <form id="contactForm" class="contact-form">
+        <input type="text" id="clientName" placeholder="Your Name" required />
+        <input type="tel" id="clientPhone" placeholder="Phone / WhatsApp Number" required />
+        <textarea id="clientMessage" rows="3" placeholder="Tell us what you need (Sofa, Bed, Recliner, Wood Cushion, size or fabric preference)..."></textarea>
+        <button type="submit" class="btn-dark full-width">Submit Inquiry</button>
+      </form>
+      <p id="contactStatus" class="status-msg"></p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
